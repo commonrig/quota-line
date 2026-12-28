@@ -13,11 +13,12 @@ See how much of your Claude Code or Codex plan you've used and when you might ru
 With Node 20 or later and git, run:
 
 ```sh
-npx github:commonrig/quota-line install
+git clone --depth 1 https://github.com/commonrig/quota-line
+node quota-line/quota-line.mjs install
 ```
 
-Then restart Claude Code. It comes from this repo and is not on npm: a package
-of this name there is not ours.
+Then restart Claude Code. You can delete the clone. quota-line is not on npm: a
+package of this name there is not ours.
 
 The installer copies one file to `~/.quota-line/quota-line.mjs` and sets
 `statusLine` in `$CLAUDE_CONFIG_DIR/settings.json` (default `~/.claude/settings.json`).
@@ -42,16 +43,15 @@ It can be set up in one Claude config folder at a time.
 
 ## Codex
 
-Run `npx github:commonrig/quota-line codex` in a terminal. Add `--watch` to
-refresh every 30 seconds. To include Codex in Claude Code, run
-`npx github:commonrig/quota-line install --codex`.
+Run `node "$HOME/.quota-line/quota-line.mjs" codex` in a terminal, or the same
+file in your clone. Add `--watch` to refresh every 30 seconds. To include Codex
+in Claude Code, use `install --codex`.
 
 ## Options and privacy
 
 `--json` gives a list of readings with Unix times in seconds. A missing
 forecast is `null`. Use `--no-color` or set `NO_COLOR` to turn off colour.
-Run `npx github:commonrig/quota-line --help` for all commands or `--version`
-for the version.
+Use `--help` for all commands or `--version` for the version.
 
 Quota-line reads Claude Code's JSON from stdin. For Codex it checks the last
 2 MB of the five newest files from the last 14 days with sessions, under `$CODEX_HOME/sessions` (default
@@ -63,13 +63,13 @@ Only use a command you trust.
 ## Optional CommonRig setup
 
 Use the `statusLine` setting that `/commonrig:quota` prints, then run
-`npx github:commonrig/quota-line install --keep`. This runs that command through `--also`
+`install --keep`. This runs that command through `--also`
 to keep your [CommonRig](https://commonrig.com) quota page up to date.
 
 ## Uninstall
 
-Run `npx github:commonrig/quota-line uninstall`. It removes the local copy and
-restores the old status line. If you've since set a different status line, it stays. If your
+Run `node "$HOME/.quota-line/quota-line.mjs" uninstall`. It removes the local
+copy and restores the old status line. If you've since set a different status line, it stays. If your
 command runs something else beside quota-line, take that apart yourself first.
 
 ## Licence

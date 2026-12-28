@@ -1,0 +1,21 @@
+{
+  "name": "quota-line",
+  "version": "0.1.0",
+  "description": "A local quota status line for Claude Code and Codex",
+  "license": "MIT",
+  "homepage": "https://github.com/commonrig/quota-line",
+  "repository": "github:commonrig/quota-line",
+  "type": "module",
+  "bin": {
+    "quota-line": "quota-line.mjs"
+  },
+  "files": [
+    "quota-line.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
